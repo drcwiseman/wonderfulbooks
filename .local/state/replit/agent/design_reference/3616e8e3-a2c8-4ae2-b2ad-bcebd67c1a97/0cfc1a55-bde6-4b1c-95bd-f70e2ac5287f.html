@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wonderful Books - Unlimited Access to Transformational Content</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sf-pro': ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        'wonderful-purple': '#6366f1',
+                        'wonderful-gold': '#f59e0b',
+                        'wonderful-black': '#000000',
+                        'wonderful-dark': '#1f2937',
+                        'wonderful-gray': '#374151',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'scale-hover': 'scaleHover 0.3s ease-out',
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes scaleHover {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .book-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="font-sf-pro bg-black text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <!-- @COMPONENT: Navigation [responsive header with authentication] -->
+    <nav class="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-book-open text-wonderful-purple text-2xl"></i>
+                        <span class="text-xl font-bold">Wonderful Books</span>
+                    </div>
+                    <div class="hidden md:flex space-x-6">
+                        <a href="#browse" class="text-gray-300 hover:text-white transition-colors" data-event="click:navigate">Browse</a>
+                        <a href="#my-books" class="text-gray-300 hover:text-white transition-colors" data-event="click:navigate">My Books</a>
+                        <a href="#discover" class="text-gray-300 hover:text-white transition-colors" data-event="click:navigate">Discover</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-300 hover:text-white transition-colors" data-event="click:toggleSearch">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button class="text-gray-300 hover:text-white transition-colors" data-event="click:toggleNotifications">
+                        <i class="fas fa-bell text-lg"></i>
+                    </button>
+                    <div class="w-8 h-8 rounded-full bg-wonderful-purple flex items-center justify-center">
+                        <i class="fas fa-user text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- Hero Section -->
+    <!-- @COMPONENT: HeroSection [subscription value proposition] -->
+    <section class="relative min-h-screen flex items-center justify-center pt-16">
+        <!-- A library with warm lighting and books on shelves creating an inviting atmosphere -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/40" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080'); background-size: cover; background-position: center;"></div>
+        
+        <div class="relative z-10 max-w-6xl mx-auto px-4 text-center animate-fade-in">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                <span class="gradient-text">Unlimited Access</span><br>
+                <span class="text-white">to Transformational Books</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+                Stream thousands of books instantly. No downloads required. Read anywhere, anytime.
+            </p>
+            <button class="bg-wonderful-purple hover:bg-purple-700 text-white font-semibold py-4 px-8 rounded-xl text-lg transition-all duration-300 hover:scale-105" data-event="click:startFreeTrial">
+                Start Your Free Trial
+            </button>
+            <p class="text-gray-400 mt-4">Free for 7 days, then from £9.99/month</p>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- Subscription Plans -->
+    <!-- @COMPONENT: SubscriptionPlans [three-tier pricing] -->
+    <section class="py-20 bg-wonderful-dark">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 animate-slide-up">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Choose Your Plan</h2>
+                <p class="text-xl text-gray-400">Unlock your potential with the perfect subscription</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Free Trial -->
+                <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-gray-600 transition-all duration-300">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-2">Free Trial</h3>
+                        <div class="text-4xl font-bold mb-2">£0</div>
+                        <p class="text-gray-400">7 days free</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-check text-wonderful-purple"></i>
+                            <span>Access to 3 books</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-check text-wonderful-purple"></i>
+                            <span>Basic reading features</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-check text-wonderful-purple"></i>
+                            <span>Mobile & desktop access</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gray-700 hover:bg-gray-600 text-white font-semibold py-3 rounded-xl transition-colors" data-event="click:selectFreeTrial">
+                        Start Free Trial
+                    </button>
+                </div>
+
+                <!-- Basic Plan -->
+                <div class="bg-wonderful-purple rounded-2xl p-8 border-2 border-wonderful-gold transform scale-105 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-wonderful-gold text-black px-4 py-1 rounded-full text-sm font-semibold">
+                        Most Popular
+                    </div>
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-2 text-white">Basic</h3>
+                        <div class="text-4xl font-bold mb-2 text-white">£9.99</div>
+                        <p class="text-purple-200">per month</p>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-white">
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-check text-wonderful-gold"></i>
+                            <span>Access to 10 books</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-check text-wonderful-gold"></i>
+                            <span>Advanced bookmarks</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-check text-wonderful-gold"></i>
+                            <span>Reading progress sync</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-check text-wonderful-gold"></i>
+                            <span>Offline reading mode</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-wonderful-gold hover:bg-yellow-500 text-black font-semibold py-3 rounded-xl transition-colors" data-event="click:selectBasicPlan">
+                        Choose Basic
+                    </button>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-gray-600 transition-all duration-300">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-2">Premium</h3>
+                        <div class="text-4xl font-bold mb-2">£19.99</div>
+                        <p class="text-gray-400">per month</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-check text-wonderful-purple"></i>
+                            <span>Unlimited books</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-check text-wonderful-purple"></i>
+                            <span>Priority customer support</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-check text-wonderful-purple"></i>
+                            <span>Exclusive content</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-check text-wonderful-purple"></i>
+                            <span>Advanced analytics</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-wonderful-purple hover:bg-purple-700 text-white font-semibold py-3 rounded-xl transition-colors" data-event="click:selectPremiumPlan">
+                        Choose Premium
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: SubscriptionPlans -->
+
+    <!-- Featured Content -->
+    <!-- @COMPONENT: FeaturedContent [Netflix-style content browsing] -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Continue Reading -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 flex items-center">
+                    <i class="fas fa-bookmark text-wonderful-purple mr-3"></i>
+                    Continue Reading
+                </h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <!-- @MAP: continueReading.map(book => ( -->
+                    <div class="book-hover transition-all duration-300 cursor-pointer" data-event="click:openBook" data-bind="book.id">
+                        <!-- A book cover showing "The Power of Now" by Eckhart Tolle -->
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=600" alt="The Power of Now book cover" class="w-full h-64 object-cover rounded-lg shadow-lg" />
+                        <div class="mt-3">
+                            <h3 class="font-semibold text-sm" data-bind="book.title">The Power of Now</h3>
+                            <p class="text-gray-400 text-xs" data-bind="book.author">Eckhart Tolle</p>
+                            <div class="w-full bg-gray-700 rounded-full h-1 mt-2">
+                                <div class="bg-wonderful-purple h-1 rounded-full" style="width: 65%" data-bind="book.progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+
+            <!-- Trending Now -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 flex items-center">
+                    <i class="fas fa-fire text-wonderful-gold mr-3"></i>
+                    Trending Now
+                </h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <!-- @MAP: trendingBooks.map(book => ( -->
+                    <div class="book-hover transition-all duration-300 cursor-pointer" data-event="click:openBook" data-bind="book.id">
+                        <!-- A book cover showing "Atomic Habits" by James Clear -->
+                        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=600" alt="Atomic Habits book cover" class="w-full h-64 object-cover rounded-lg shadow-lg" />
+                        <div class="mt-3">
+                            <h3 class="font-semibold text-sm" data-bind="book.title">Atomic Habits</h3>
+                            <p class="text-gray-400 text-xs" data-bind="book.author">James Clear</p>
+                            <div class="flex items-center mt-1">
+                                <i class="fas fa-star text-wonderful-gold text-xs"></i>
+                                <span class="text-xs text-gray-400 ml-1" data-bind="book.rating">4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+
+            <!-- Personal Development -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-8">Personal Development</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <!-- @MAP: personalDevelopmentBooks.map(book => ( -->
+                    <div class="book-hover transition-all duration-300 cursor-pointer" data-event="click:openBook" data-bind="book.id">
+                        <!-- A book cover showing "Think and Grow Rich" by Napoleon Hill -->
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=600" alt="Think and Grow Rich book cover" class="w-full h-64 object-cover rounded-lg shadow-lg" />
+                        <div class="mt-3">
+                            <h3 class="font-semibold text-sm" data-bind="book.title">Think and Grow Rich</h3>
+                            <p class="text-gray-400 text-xs" data-bind="book.author">Napoleon Hill</p>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+
+            <!-- Mindfulness & Spirituality -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold mb-8">Mindfulness & Spirituality</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <!-- @MAP: mindfulnessBooks.map(book => ( -->
+                    <div class="book-hover transition-all duration-300 cursor-pointer" data-event="click:openBook" data-bind="book.id">
+                        <!-- A book cover showing "The Four Agreements" by Don Miguel Ruiz -->
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=600" alt="The Four Agreements book cover" class="w-full h-64 object-cover rounded-lg shadow-lg" />
+                        <div class="mt-3">
+                            <h3 class="font-semibold text-sm" data-bind="book.title">The Four Agreements</h3>
+                            <p class="text-gray-400 text-xs" data-bind="book.author">Don Miguel Ruiz</p>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: FeaturedContent -->
+
+    <!-- PDF Reader Interface -->
+    <!-- @COMPONENT: PDFReader [Apple Books-style reading experience] -->
+    <section class="fixed inset-0 bg-black z-50 hidden" id="pdf-reader" data-mock="true">
+        <div class="flex flex-col h-full">
+            <!-- Reader Header -->
+            <div class="flex items-center justify-between p-4 bg-black/90 backdrop-blur-md border-b border-gray-800">
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-300 hover:text-white transition-colors" data-event="click:closeReader">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <div>
+                        <h3 class="font-semibold" data-bind="currentBook.title">The Power of Now</h3>
+                        <p class="text-sm text-gray-400" data-bind="currentBook.author">Eckhart Tolle</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-300 hover:text-white transition-colors" data-event="click:toggleBookmark">
+                        <i class="fas fa-bookmark text-lg"></i>
+                    </button>
+                    <button class="text-gray-300 hover:text-white transition-colors" data-event="click:toggleSettings">
+                        <i class="fas fa-cog text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Reader Content -->
+            <div class="flex-1 flex">
+                <!-- PDF Viewer -->
+                <div class="flex-1 bg-gray-100 flex items-center justify-center" data-implementation="Integrate PDF.js or similar secure viewer">
+                    <div class="max-w-4xl mx-auto p-8 bg-white rounded-lg shadow-lg text-black" data-mock="true">
+                        <h1 class="text-3xl font-bold mb-6 text-center">Chapter 1: You Are Not Your Mind</h1>
+                        <p class="text-lg leading-relaxed mb-4">
+                            The greatest revolution of our generation is the discovery that human beings, by changing the inner attitudes of their minds, can change the outer aspects of their lives.
+                        </p>
+                        <p class="text-lg leading-relaxed mb-4">
+                            Enlightenment is a state of wholeness, of being "at one" and therefore at peace. At one with life in its manifested aspect, the world, as well as with your deepest self and life unmanifested - at one with Being.
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            But don't seek to grasp it with your mind. Don't try to understand it. You can know it only when the mind is still. When you are present, when your attention is fully and intensely in the Now, Being can be felt, but it can never be understood mentally.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Reading Controls Sidebar -->
+                <div class="w-80 bg-wonderful-dark p-6 border-l border-gray-800">
+                    <div class="space-y-6">
+                        <!-- Reading Progress -->
+                        <div>
+                            <h4 class="font-semibold mb-3">Reading Progress</h4>
+                            <div class="w-full bg-gray-700 rounded-full h-2 mb-2">
+                                <div class="bg-wonderful-purple h-2 rounded-full" style="width: 35%" data-bind="readingProgress"></div>
+                            </div>
+                            <p class="text-sm text-gray-400">Page 89 of 254</p>
+                        </div>
+
+                        <!-- Bookmarks -->
+                        <div>
+                            <h4 class="font-semibold mb-3">Bookmarks</h4>
+                            <div class="space-y-2">
+                                <!-- @MAP: bookmarks.map(bookmark => ( -->
+                                <div class="p-3 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-700 transition-colors" data-event="click:goToBookmark" data-bind="bookmark.id">
+                                    <p class="text-sm font-medium" data-bind="bookmark.title">Chapter 1: You Are Not Your Mind</p>
+                                    <p class="text-xs text-gray-400" data-bind="bookmark.page">Page 12</p>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+
+                        <!-- Annotations -->
+                        <div>
+                            <h4 class="font-semibold mb-3">My Notes</h4>
+                            <div class="space-y-2">
+                                <!-- @MAP: annotations.map(note => ( -->
+                                <div class="p-3 bg-gray-800 rounded-lg" data-bind="note.id">
+                                    <p class="text-sm" data-bind="note.text">"Powerful insight about mindfulness"</p>
+                                    <p class="text-xs text-gray-400 mt-1" data-bind="note.page">Page 15</p>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reader Footer -->
+            <div class="flex items-center justify-between p-4 bg-black/90 backdrop-blur-md border-t border-gray-800">
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-300 hover:text-white transition-colors" data-event="click:previousPage">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="text-sm text-gray-400">Page 89</span>
+                    <button class="text-gray-300 hover:text-white transition-colors" data-event="click:nextPage">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-300 hover:text-white transition-colors" data-event="click:toggleDarkMode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="text-gray-300 hover:text-white transition-colors" data-event="click:adjustFontSize">
+                        <i class="fas fa-font"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: PDFReader -->
+
+    <!-- Search Interface -->
+    <!-- @COMPONENT: SearchInterface [intelligent search with filtering] -->
+    <section class="fixed inset-0 bg-black/95 backdrop-blur-md z-40 hidden" id="search-overlay" data-mock="true">
+        <div class="max-w-4xl mx-auto pt-20 px-4">
+            <!-- Search Input -->
+            <div class="relative mb-8">
+                <input type="text" placeholder="Search books, authors, topics..." class="w-full bg-gray-800 text-white placeholder-gray-400 rounded-xl px-6 py-4 text-lg border border-gray-700 focus:border-wonderful-purple focus:outline-none" data-event="input:handleSearch">
+                <button class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors" data-event="click:closeSearch">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Search Filters -->
+            <div class="flex space-x-4 mb-8">
+                <button class="px-4 py-2 bg-wonderful-purple text-white rounded-lg text-sm" data-event="click:filterAll">All</button>
+                <button class="px-4 py-2 bg-gray-700 text-gray-300 rounded-lg text-sm hover:bg-gray-600 transition-colors" data-event="click:filterPersonalDevelopment">Personal Development</button>
+                <button class="px-4 py-2 bg-gray-700 text-gray-300 rounded-lg text-sm hover:bg-gray-600 transition-colors" data-event="click:filterMindfulness">Mindfulness</button>
+                <button class="px-4 py-2 bg-gray-700 text-gray-300 rounded-lg text-sm hover:bg-gray-600 transition-colors" data-event="click:filterBusiness">Business</button>
+            </div>
+
+            <!-- Search Results -->
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <!-- @MAP: searchResults.map(book => ( -->
+                <div class="book-hover transition-all duration-300 cursor-pointer" data-event="click:openBook" data-bind="book.id">
+                    <!-- A book cover showing search result -->
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=600" alt="Search result book cover" class="w-full h-48 object-cover rounded-lg shadow-lg" />
+                    <div class="mt-3">
+                        <h3 class="font-semibold text-sm" data-bind="book.title">The 7 Habits of Highly Effective People</h3>
+                        <p class="text-gray-400 text-xs" data-bind="book.author">Stephen Covey</p>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: SearchInterface -->
+
+    <!-- Admin Panel Preview -->
+    <!-- @COMPONENT: AdminPanel [book management interface] -->
+    <section class="py-20 bg-wonderful-dark" data-mock="true">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between mb-12">
+                <h2 class="text-4xl font-bold">Admin Dashboard</h2>
+                <button class="bg-wonderful-purple hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-semibold transition-colors" data-event="click:uploadBook">
+                    <i class="fas fa-plus mr-2"></i>
+                    Upload New Book
+                </button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+                <div class="bg-gray-800 rounded-xl p-6">
+                    <div class="text-3xl font-bold mb-2" data-bind="stats.totalBooks">247</div>
+                    <div class="text-gray-400">Total Books</div>
+                </div>
+                <div class="bg-gray-800 rounded-xl p-6">
+                    <div class="text-3xl font-bold mb-2" data-bind="stats.activeUsers">1,523</div>
+                    <div class="text-gray-400">Active Users</div>
+                </div>
+                <div class="bg-gray-800 rounded-xl p-6">
+                    <div class="text-3xl font-bold mb-2" data-bind="stats.monthlyRevenue">£24,576</div>
+                    <div class="text-gray-400">Monthly Revenue</div>
+                </div>
+                <div class="bg-gray-800 rounded-xl p-6">
+                    <div class="text-3xl font-bold mb-2" data-bind="stats.conversionRate">12.4%</div>
+                    <div class="text-gray-400">Conversion Rate</div>
+                </div>
+            </div>
+
+            <!-- Books Management Table -->
+            <div class="bg-gray-800 rounded-xl overflow-hidden">
+                <div class="p-6 border-b border-gray-700">
+                    <h3 class="text-xl font-semibold">Book Management</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-700">
+                            <tr>
+                                <th class="text-left p-4">Book</th>
+                                <th class="text-left p-4">Author</th>
+                                <th class="text-left p-4">Category</th>
+                                <th class="text-left p-4">Status</th>
+                                <th class="text-left p-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- @MAP: adminBooks.map(book => ( -->
+                            <tr class="border-b border-gray-700 hover:bg-gray-750 transition-colors" data-bind="book.id">
+                                <td class="p-4">
+                                    <div class="flex items-center space-x-3">
+                                        <!-- Book thumbnail -->
+                                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=150" alt="Book thumbnail" class="w-12 h-16 object-cover rounded" />
+                                        <div>
+                                            <div class="font-semibold" data-bind="book.title">The Power of Now</div>
+                                            <div class="text-sm text-gray-400" data-bind="book.fileSize">2.4 MB</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-4" data-bind="book.author">Eckhart Tolle</td>
+                                <td class="p-4" data-bind="book.category">Mindfulness</td>
+                                <td class="p-4">
+                                    <span class="px-3 py-1 bg-green-900 text-green-300 rounded-full text-sm" data-bind="book.status">Published</span>
+                                </td>
+                                <td class="p-4">
+                                    <div class="flex space-x-2">
+                                        <button class="text-wonderful-purple hover:text-purple-400 transition-colors" data-event="click:editBook" data-bind="book.id">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="text-red-400 hover:text-red-300 transition-colors" data-event="click:deleteBook" data-bind="book.id">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- @END_MAP )) -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AdminPanel -->
+
+    <!-- Footer -->
+    <!-- @COMPONENT: Footer [company information and links] -->
+    <footer class="bg-wonderful-black py-16 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-book-open text-wonderful-purple text-2xl"></i>
+                        <span class="text-xl font-bold">Wonderful Books</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Unlimited access to thousands of books. Read anywhere, anytime. No downloads required.</p>
+                    <div class="flex space-x-4">
+                        <i class="fab fa-twitter text-gray-400 hover:text-white cursor-pointer transition-colors"></i>
+                        <i class="fab fa-facebook text-gray-400 hover:text-white cursor-pointer transition-colors"></i>
+                        <i class="fab fa-instagram text-gray-400 hover:text-white cursor-pointer transition-colors"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Platform</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Browse Books</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Categories</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">New Releases</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Popular</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Account</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">My Library</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Reading List</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Subscription</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Settings</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Wonderful Books. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // TODO: Implement business logic, API calls, or state management
+            
+            // Mock interactions for demonstration
+            const mockInteractions = {
+                openBook: (bookId) => {
+                    console.log('Opening book:', bookId);
+                    // Would normally navigate to PDF reader
+                },
+                
+                selectPlan: (planType) => {
+                    console.log('Selected plan:', planType);
+                    // Would normally integrate with Stripe checkout
+                },
+                
+                toggleSearch: () => {
+                    const searchOverlay = document.getElementById('search-overlay');
+                    searchOverlay.classList.toggle('hidden');
+                },
+                
+                closeSearch: () => {
+                    const searchOverlay = document.getElementById('search-overlay');
+                    searchOverlay.classList.add('hidden');
+                }
+            };
+
+            // Add event listeners for demo purposes
+            document.addEventListener('click', function(e) {
+                const target = e.target.closest('[data-event]');
+                if (target) {
+                    const event = target.getAttribute('data-event');
+                    const [eventType, handler] = event.split(':');
+                    
+                    if (eventType === 'click' && mockInteractions[handler]) {
+                        e.preventDefault();
+                        mockInteractions[handler](target.getAttribute('data-bind'));
+                    }
+                }
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,637 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wonderful Books - Unlimited Access to Transformational Books</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'netflix-black': '#141414',
+                        'netflix-dark': '#1a1a1a',
+                        'basic-purple': '#7c3aed',
+                        'premium-gold': '#f59e0b',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'card-hover': 'cardHover 0.3s ease-in-out',
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes cardHover {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+        .card-hover:hover {
+            animation: cardHover 0.3s ease-in-out forwards;
+        }
+        .book-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .book-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .scroll-container {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-netflix-black font-inter text-white">
+
+    <!-- @COMPONENT: AppHeader [user auth state, navigation] -->
+    <header class="fixed top-0 w-full z-50 bg-gradient-to-b from-netflix-black to-transparent">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-8">
+                <h1 class="text-2xl font-bold text-premium-gold">Wonderful Books</h1>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#" class="hover:text-gray-300 transition-colors">Home</a>
+                    <a href="#" class="hover:text-gray-300 transition-colors">Browse</a>
+                    <a href="#" class="hover:text-gray-300 transition-colors">My Books</a>
+                    <a href="#" class="hover:text-gray-300 transition-colors">Recommendations</a>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:block relative">
+                    <input type="text" placeholder="Search books..." class="bg-gray-800 rounded-full px-4 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-premium-gold">
+                    <i class="fas fa-search absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+                
+                <!-- @COMPONENT: UserProfile [profile dropdown, subscription status] -->
+                <div class="flex items-center space-x-3">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-medium" data-bind="user.name">John Doe</p>
+                        <p class="text-xs text-premium-gold" data-bind="user.subscription">Premium Member</p>
+                    </div>
+                    <!-- A professional headshot of a smiling person in business casual attire -->
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" alt="User profile" class="w-10 h-10 rounded-full object-cover border-2 border-premium-gold">
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- @END_COMPONENT: AppHeader -->
+
+    <!-- @COMPONENT: HeroSection [featured book, call to action] -->
+    <section class="relative min-h-screen flex items-center pt-20">
+        <!-- A stunning library interior with floor-to-ceiling bookshelves and warm lighting -->
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080');"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-netflix-black via-netflix-black/80 to-transparent"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-2xl">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-slide-up">
+                    Unlimited access to <span class="text-premium-gold">thousands</span> of books
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 animate-slide-up">
+                    Read anywhere, anytime. No downloads required.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 animate-slide-up">
+                    <button class="bg-premium-gold text-black font-semibold px-8 py-4 rounded-lg hover:bg-yellow-500 transition-colors transform hover:scale-105">
+                        <i class="fas fa-play mr-2"></i>
+                        Start Free Trial
+                    </button>
+                    <button class="border-2 border-white text-white font-semibold px-8 py-4 rounded-lg hover:bg-white hover:text-black transition-colors">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- @COMPONENT: SubscriptionPlans [pricing tiers, features comparison] -->
+    <section class="py-20 bg-netflix-dark" id="pricing">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Choose Your Reading Journey</h2>
+                <p class="text-xl text-gray-400">Select the perfect plan for your transformational reading goals</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                
+                <!-- Free Trial Card -->
+                <!-- @COMPONENT: PricingCard [plan details, features, CTA] -->
+                <div class="bg-gray-800 rounded-2xl p-8 card-hover relative">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Free Trial</h3>
+                        <div class="text-4xl font-bold mb-1">£0</div>
+                        <p class="text-gray-400">7 days free</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Access to 3 featured books</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Basic reading features</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Mobile & desktop access</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times mr-3"></i>
+                            <span>No bookmarks or notes</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times mr-3"></i>
+                            <span>No recommendations</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-gray-700 text-white font-semibold py-3 rounded-lg hover:bg-gray-600 transition-colors">
+                        Start Free Trial
+                    </button>
+                </div>
+                <!-- @END_COMPONENT: PricingCard -->
+
+                <!-- Basic Plan Card -->
+                <!-- @COMPONENT: PricingCard [plan details, features, CTA] -->
+                <div class="bg-gradient-to-b from-basic-purple to-purple-800 rounded-2xl p-8 card-hover relative transform scale-105">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-premium-gold text-black px-4 py-1 rounded-full text-sm font-semibold">Popular</span>
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Basic</h3>
+                        <div class="text-4xl font-bold mb-1">£9.99</div>
+                        <p class="text-purple-200">per month</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-3"></i>
+                            <span>Access to 10 books per month</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-3"></i>
+                            <span>Bookmarks & personal notes</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-3"></i>
+                            <span>Progress tracking</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-3"></i>
+                            <span>Basic recommendations</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-400 mr-3"></i>
+                            <span>Offline reading mode</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-white text-basic-purple font-semibold py-3 rounded-lg hover:bg-gray-100 transition-colors">
+                        Choose Basic
+                    </button>
+                </div>
+                <!-- @END_COMPONENT: PricingCard -->
+
+                <!-- Premium Plan Card -->
+                <!-- @COMPONENT: PricingCard [plan details, features, CTA] -->
+                <div class="bg-gradient-to-b from-premium-gold to-yellow-600 text-black rounded-2xl p-8 card-hover relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-black text-premium-gold px-4 py-1 rounded-full text-sm font-semibold">Best Value</span>
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Premium</h3>
+                        <div class="text-4xl font-bold mb-1">£19.99</div>
+                        <p class="text-yellow-800">per month</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="font-medium">Unlimited books access</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span>Advanced bookmarks & notes</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span>AI-powered recommendations</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span>Priority customer support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span>Early access to new releases</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-black text-premium-gold font-semibold py-3 rounded-lg hover:bg-gray-900 transition-colors">
+                        Go Premium
+                    </button>
+                </div>
+                <!-- @END_COMPONENT: PricingCard -->
+
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: SubscriptionPlans -->
+
+    <!-- @COMPONENT: BookCatalog [featured books, categories] -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            
+            <!-- Featured Books Row -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">Featured This Week</h2>
+                <div class="flex space-x-4 overflow-x-auto scroll-container pb-4">
+                    <!-- @MAP: featuredBooks.map(book => ( -->
+                    <div class="flex-none w-48 book-card">
+                        <!-- A close-up of an elegant book cover with gold lettering on dark blue background -->
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=400" alt="Featured Book" class="w-full h-64 object-cover rounded-lg mb-3">
+                        <h3 class="font-semibold mb-1" data-bind="book.title">The Power of Now</h3>
+                        <p class="text-sm text-gray-400" data-bind="book.author">Eckhart Tolle</p>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                            </div>
+                            <span class="text-xs text-gray-400 ml-2">4.8</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-none w-48 book-card">
+                        <!-- A minimalist book cover with clean typography and soft colors -->
+                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=400" alt="Featured Book" class="w-full h-64 object-cover rounded-lg mb-3">
+                        <h3 class="font-semibold mb-1">Atomic Habits</h3>
+                        <p class="text-sm text-gray-400">James Clear</p>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                            </div>
+                            <span class="text-xs text-gray-400 ml-2">4.9</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-none w-48 book-card">
+                        <!-- A spiritual-themed book cover with mystical imagery and elegant fonts -->
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=400" alt="Featured Book" class="w-full h-64 object-cover rounded-lg mb-3">
+                        <h3 class="font-semibold mb-1">The Seven Habits</h3>
+                        <p class="text-sm text-gray-400">Stephen Covey</p>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="far fa-star text-xs"></i>
+                            </div>
+                            <span class="text-xs text-gray-400 ml-2">4.6</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-none w-48 book-card">
+                        <!-- A modern self-help book cover with bold graphics and contemporary design -->
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=400" alt="Featured Book" class="w-full h-64 object-cover rounded-lg mb-3">
+                        <h3 class="font-semibold mb-1">Think and Grow Rich</h3>
+                        <p class="text-sm text-gray-400">Napoleon Hill</p>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                            </div>
+                            <span class="text-xs text-gray-400 ml-2">4.7</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-none w-48 book-card">
+                        <!-- A psychology book cover with brain imagery and professional academic styling -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=400" alt="Featured Book" class="w-full h-64 object-cover rounded-lg mb-3">
+                        <h3 class="font-semibold mb-1">Mindset</h3>
+                        <p class="text-sm text-gray-400">Carol Dweck</p>
+                        <div class="flex items-center mt-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="fas fa-star text-xs"></i>
+                                <i class="far fa-star text-xs"></i>
+                            </div>
+                            <span class="text-xs text-gray-400 ml-2">4.5</span>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+
+            <!-- Personal Development Category -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">Personal Development</h2>
+                <div class="flex space-x-4 overflow-x-auto scroll-container pb-4">
+                    <div class="flex-none w-48 book-card">
+                        <!-- A motivational book cover with inspirational imagery and uplifting colors -->
+                        <img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=400" alt="Personal Development Book" class="w-full h-64 object-cover rounded-lg mb-3">
+                        <h3 class="font-semibold mb-1">12 Rules for Life</h3>
+                        <p class="text-sm text-gray-400">Jordan Peterson</p>
+                    </div>
+                    <div class="flex-none w-48 book-card">
+                        <!-- A business book cover with professional styling and corporate design elements -->
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=400" alt="Personal Development Book" class="w-full h-64 object-cover rounded-lg mb-3">
+                        <h3 class="font-semibold mb-1">Good to Great</h3>
+                        <p class="text-sm text-gray-400">Jim Collins</p>
+                    </div>
+                    <div class="flex-none w-48 book-card">
+                        <!-- A philosophy book cover with abstract artistic elements and deep colors -->
+                        <img src="https://pixabay.com/get/gf6869d6aab5cadf4af57900c6ce27d49d0bc53acbb09d695029fef13345536f2f865a3cf6c805f4a80b63754282b9ff7f0b190590bd600ac0693bafdd875129e_1280.jpg" alt="Personal Development Book" class="w-full h-64 object-cover rounded-lg mb-3">
+                        <h3 class="font-semibold mb-1">Man's Search for Meaning</h3>
+                        <p class="text-sm text-gray-400">Viktor Frankl</p>
+                    </div>
+                    <div class="flex-none w-48 book-card">
+                        <!-- A wellness book cover with nature imagery and calming earth tones -->
+                        <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=400" alt="Personal Development Book" class="w-full h-64 object-cover rounded-lg mb-3">
+                        <h3 class="font-semibold mb-1">The Subtle Art</h3>
+                        <p class="text-sm text-gray-400">Mark Manson</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spiritual Growth Category -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">Spiritual Growth</h2>
+                <div class="flex space-x-4 overflow-x-auto scroll-container pb-4">
+                    <div class="flex-none w-48 book-card">
+                        <!-- A meditation book cover with zen-like imagery and peaceful color palette -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=400" alt="Spiritual Book" class="w-full h-64 object-cover rounded-lg mb-3">
+                        <h3 class="font-semibold mb-1">The Alchemist</h3>
+                        <p class="text-sm text-gray-400">Paulo Coelho</p>
+                    </div>
+                    <div class="flex-none w-48 book-card">
+                        <!-- A wisdom book cover with ancient symbols and mystical design elements -->
+                        <img src="https://pixabay.com/get/g62826590bdcd995438de92e5a4d1d20d36c595dd191d1aea5469b5846d2059584dc3e0c05acfdd71b38ddef0a760a22bda74eaae9be7b5ebcfd2a631350fac4a_1280.jpg" alt="Spiritual Book" class="w-full h-64 object-cover rounded-lg mb-3">
+                        <h3 class="font-semibold mb-1">A New Earth</h3>
+                        <p class="text-sm text-gray-400">Eckhart Tolle</p>
+                    </div>
+                    <div class="flex-none w-48 book-card">
+                        <!-- A mindfulness book cover with lotus imagery and serene color scheme -->
+                        <img src="https://pixabay.com/get/gc22e24f0253a91eda72f567169ba200234b4931742c904fdf4c191053fe09344c110bf0b82d744be457e78fbcc2b1af7ca953f96f856ca526ddf1d455f19a963_1280.jpg" alt="Spiritual Book" class="w-full h-64 object-cover rounded-lg mb-3">
+                        <h3 class="font-semibold mb-1">Be Here Now</h3>
+                        <p class="text-sm text-gray-400">Ram Dass</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- @END_COMPONENT: BookCatalog -->
+
+    <!-- @COMPONENT: PDFReader [embedded reader interface] -->
+    <section class="py-16 bg-netflix-dark" id="reader-demo">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Immersive Reading Experience</h2>
+                <p class="text-xl text-gray-400">Secure, distraction-free reading with powerful features</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-gray-900 rounded-xl overflow-hidden shadow-2xl">
+                <!-- Reader Header -->
+                <div class="bg-gray-800 p-4 flex justify-between items-center">
+                    <div class="flex items-center space-x-4">
+                        <button class="text-gray-400 hover:text-white">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <h3 class="font-semibold">The Power of Now - Chapter 1</h3>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="text-gray-400 hover:text-white" title="Bookmark">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button class="text-gray-400 hover:text-white" title="Notes">
+                            <i class="fas fa-sticky-note"></i>
+                        </button>
+                        <button class="text-gray-400 hover:text-white" title="Settings">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Reader Content -->
+                <div class="p-8 min-h-96" data-mock="true">
+                    <h1 class="text-3xl font-bold mb-6 text-center">Chapter 1: You Are Not Your Mind</h1>
+                    <div class="prose prose-lg prose-invert max-w-none leading-relaxed">
+                        <p class="mb-6">The greatest revolution of our generation is the discovery that human beings, by changing the inner attitudes of their minds, can change the outer aspects of their lives.</p>
+                        
+                        <p class="mb-6">Enlightenment is a state of wholeness, of being "at one" and therefore at peace. At one with life in its manifested aspect, the world, as well as with your deepest self and life unmanifested. Enlightenment is not only the end of suffering and of continuous conflict within and without, but also the end of the dreadful enslavement to incessant thinking.</p>
+                        
+                        <p class="mb-6">What a liberation this is! Identification with your mind, which is to say identification with your thoughts, creates the ego, which is a false and mentally constructed sense of self that obscures your true nature. Your mind, however, is not the source of your true intelligence. Your mind is a superb instrument if used properly, but destructive if misused.</p>
+                        
+                        <!-- @FUNCTIONALITY: Highlight and annotation features should be implemented here -->
+                        <div class="bg-yellow-900/30 border-l-4 border-yellow-500 p-4 my-6">
+                            <p class="italic">"The greatest revolution of our generation is the discovery that human beings, by changing the inner attitudes of their minds, can change the outer aspects of their lives."</p>
+                            <div class="text-sm text-gray-400 mt-2">
+                                <i class="fas fa-highlighter text-yellow-500 mr-2"></i>
+                                Highlighted by you
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reader Footer -->
+                <div class="bg-gray-800 p-4">
+                    <div class="flex justify-between items-center">
+                        <div class="text-sm text-gray-400">
+                            Page 15 of 236 • 8% complete
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-gray-700 rounded-full h-2 w-48">
+                                <div class="bg-premium-gold rounded-full h-2 w-8"></div>
+                            </div>
+                            <span class="text-sm text-gray-400">15 min left</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: PDFReader -->
+
+    <!-- @COMPONENT: Features [key platform benefits] -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Why Choose Wonderful Books?</h2>
+                <p class="text-xl text-gray-400">Experience the future of digital reading</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center">
+                    <div class="bg-basic-purple w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shield-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Secure Reading</h3>
+                    <p class="text-gray-400">Advanced DRM protection ensures content security while providing seamless reading experience.</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-premium-gold w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-sync-alt text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Sync Everywhere</h3>
+                    <p class="text-gray-400">Your bookmarks, notes, and progress sync across all devices automatically.</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="bg-green-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-brain text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">AI Recommendations</h3>
+                    <p class="text-gray-400">Personalized book suggestions based on your reading history and preferences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Features -->
+
+    <!-- @COMPONENT: Footer [links, legal, support] -->
+    <footer class="bg-netflix-dark py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="text-premium-gold text-xl font-bold mb-4">Wonderful Books</h4>
+                    <p class="text-gray-400 mb-4">Unlimited access to thousands of transformational books. Read anywhere, anytime.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="font-semibold mb-4">Platform</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Browse Books</a></li>
+                        <li><a href="#" class="hover:text-white">Categories</a></li>
+                        <li><a href="#" class="hover:text-white">New Releases</a></li>
+                        <li><a href="#" class="hover:text-white">Popular Books</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-semibold mb-4">Account</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">My Library</a></li>
+                        <li><a href="#" class="hover:text-white">Reading History</a></li>
+                        <li><a href="#" class="hover:text-white">Subscription</a></li>
+                        <li><a href="#" class="hover:text-white">Settings</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-semibold mb-4">Support</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Wonderful Books. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // TODO: Implement subscription management logic
+            // TODO: Implement secure PDF streaming
+            // TODO: Implement user authentication
+            // TODO: Implement reading progress tracking
+            // TODO: Implement bookmark and annotation features
+            // TODO: Implement AI recommendation engine
+            // TODO: Implement Stripe payment processing
+            
+            // Demo smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Demo pricing card interactions
+            document.querySelectorAll('.card-hover').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                    this.style.boxShadow = '0 20px 40px rgba(0,0,0,0.3)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+                });
+            });
+
+            // Demo subscription buttons
+            document.querySelectorAll('button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (this.textContent.includes('Trial') || this.textContent.includes('Basic') || this.textContent.includes('Premium')) {
+                        e.preventDefault();
+                        // TODO: Implement Stripe checkout flow
+                        console.log('Redirecting to subscription checkout...');
+                    }
+                });
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
